@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mundo Kids - Contacto</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      min-height: 100%;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      color: #fffdf7;
+      background: #101442;
+      position: relative;
+      z-index: 0;
+      scroll-behavior: smooth;
+    }
+    #bg {
+      position: fixed; top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 20%, #3726a6, #101442 55%, #07091f);
+      display: block;
+      pointer-events: none;
+    }
+    header {
+      text-align: center;
+      padding: 90px 20px 75px;
+      color: #ffe66d;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 14px rgba(255,230,109,0.65);
+    }
+    header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 4.2em;
+      letter-spacing: 0.03em;
+      animation: popIn 1.6s ease forwards;
+      opacity: 0;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 1.45em;
+      margin-top: 12px;
+      color: #fff7c8;
+      animation: slideUp 2.2s ease forwards;
+      opacity: 0;
+      text-shadow: 0 0 10px rgba(255,230,109,0.45);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(50px) scale(0.85); }
+      70% { opacity: 1; transform: translateY(-6px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(55px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    nav {
+      background-color: rgba(9, 13, 52, 0.92);
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      padding: 18px 12px;
+      box-shadow: 0 3px 18px rgba(0,0,0,0.55);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-radius: 0 0 20px 20px;
+      user-select: none;
+      flex-wrap: wrap;
+      backdrop-filter: blur(7px);
+      border-bottom: 2px solid rgba(255,230,109,0.25);
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.08em;
+      color: #ffe66d;
+      padding: 9px 16px;
+      border-radius: 18px;
+      transition: 0.3s ease;
+      box-shadow: 0 0 4px transparent;
+    }
+    nav a:hover, nav a:focus {
+      color: #101442;
+      background-color: #ff6bcb;
+      box-shadow: 0 0 16px rgba(255,107,203,0.85);
+      transform: scale(1.08) rotate(-1deg);
+      outline: none;
+    }
+    nav a.active {
+      background: linear-gradient(135deg, #ffe66d, #ff6bcb);
+      color: #101442;
+      box-shadow: 0 0 18px rgba(255,230,109,0.9);
+    }
+    .submenu { position: relative; display: inline-block; }
+    .menu-item { cursor: pointer; user-select: none; }
+    .submenu-content {
+      display: none;
+      position: absolute;
+      background-color: rgba(9, 13, 52, 0.96);
+      min-width: 190px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+      border-radius: 14px;
+      padding: 9px 0;
+      z-index: 20;
+      top: 42px;
+      left: 0;
+      border: 1px solid rgba(255,230,109,0.25);
+    }
+    .submenu-content a {
+      color: #ffe66d;
+      padding: 11px 20px;
+      display: block;
+      border-radius: 0;
+      font-weight: 700;
+    }
+    .submenu-content a:hover { background-color: #ff6bcb; color: #101442; transform: none; }
+    .submenu:hover .submenu-content { display: block; }
+    main { max-width: 1120px; margin: auto; padding: 60px 20px 80px; position: relative; z-index: 1; }
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      text-align: center;
+      font-size: 2.8em;
+      margin-bottom: 32px;
+      color: #ffe66d;
+      text-shadow: 0 0 10px rgba(255,230,109,0.55);
+      border-bottom: 4px solid #ff6bcb;
+      width: fit-content;
+      margin-left: auto; margin-right: auto;
+      padding-bottom: 7px;
+    }
+    .card, .feature-card, .product-card, form, .creator-box {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      box-shadow: 0 0 22px rgba(0,0,0,0.28), inset 0 0 25px rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+    .hero-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+      padding: 34px;
+    }
+    .hero-box p, .card p, .creator-text p { font-size: 1.13em; line-height: 1.75; color: #fff7d6; }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 22px;
+      background: linear-gradient(135deg, #ffe66d, #ff6bcb);
+      color: #101442;
+      border-radius: 18px;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 0 16px rgba(255,230,109,0.55);
+      transition: 0.3s ease;
+    }
+    .btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 0 24px rgba(255,107,203,0.75); }
+    .toy-visual {
+      min-height: 300px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 25% 30%, #ffe66d 0 12%, transparent 13%),
+        radial-gradient(circle at 72% 28%, #ff6bcb 0 14%, transparent 15%),
+        radial-gradient(circle at 55% 72%, #4ecdc4 0 17%, transparent 18%),
+        linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+      border: 2px solid rgba(255,255,255,0.2);
+      box-shadow: 0 0 28px rgba(255,107,203,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .toy-visual::before {
+      content: "★";
+      position: absolute;
+      font-size: 8em;
+      color: rgba(255,230,109,0.28);
+      top: 55px; left: 50%; transform: translateX(-50%) rotate(12deg);
+    }
+    .toy-visual::after {
+      content: "Mundo Kids";
+      position: absolute;
+      bottom: 30px; left: 0; right: 0;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      color: #fffdf7;
+      font-size: 2em;
+      text-shadow: 0 0 10px #101442;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+    .feature-card, .product-card { padding: 25px; transition: 0.3s ease; }
+    .feature-card:hover, .product-card:hover { transform: translateY(-8px); box-shadow: 0 0 26px rgba(255,230,109,0.35); }
+    .icon { font-size: 2.4em; margin-bottom: 12px; display: block; }
+    h3 { font-family: 'Fredoka', sans-serif; color: #ffe66d; font-size: 1.55em; margin-bottom: 10px; }
+    .price { color: #4ecdc4; font-weight: 900; font-size: 1.3em; margin-top: 12px; }
+    .product-img, .gallery-item {
+      height: 190px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #ff6bcb, #ffe66d, #4ecdc4);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(255,255,255,0.18);
+    }
+    .product-img img, .gallery-item img, .toy-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 20px;
+      transition: 0.3s ease;
+    }
+    .product-img img:hover, .gallery-item img:hover { transform: scale(1.06); }
+    .toy-visual img { border-radius: 28px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+    .gallery-item { height: 230px; margin-bottom: 0; transition: 0.3s ease; }
+    .gallery-item:hover { transform: scale(1.05); box-shadow: 0 0 22px rgba(255,107,203,0.65); }
+    ul.features-list { max-width: 760px; margin: auto; list-style: none; font-size: 1.16em; color: #fff7d6; line-height: 1.8; }
+    ul.features-list li { padding: 14px 0 14px 36px; border-bottom: 1px solid rgba(255,230,109,0.25); position: relative; }
+    ul.features-list li::before { content: "★"; color: #ff6bcb; position: absolute; left: 0; font-weight: bold; }
+    form { max-width: 720px; margin: auto; display: flex; flex-direction: column; gap: 18px; padding: 32px; }
+    label { color: #ffe66d; font-weight: 800; font-size: 1.08em; }
+    input, textarea, select {
+      padding: 13px 15px;
+      font-size: 1em;
+      border-radius: 15px;
+      border: none;
+      outline: none;
+      background-color: rgba(255,255,255,0.12);
+      color: #fffdf7;
+      box-shadow: inset 0 0 8px rgba(255,230,109,0.25);
+    }
+    select option { color: #101442; }
+    input:focus, textarea:focus, select:focus { box-shadow: 0 0 14px rgba(255,107,203,0.65); }
+    button {
+      background: linear-gradient(135deg, #ffe66d, #ff6bcb);
+      color: #101442;
+      border: none;
+      font-weight: 900;
+      font-size: 1.15em;
+      padding: 15px 25px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255,230,109,0.55);
+      transition: 0.3s ease;
+      align-self: center;
+    }
+    button:hover { transform: scale(1.06); box-shadow: 0 0 24px rgba(255,107,203,0.8); }
+    .creator-box { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; justify-content: center; padding: 30px; }
+    .creator-photo {
+      width: 310px;
+      max-width: 100%;
+      height: 310px;
+      border-radius: 28px;
+      padding: 9px;
+      background: linear-gradient(135deg, #ffe66d, #ff6bcb, #4ecdc4);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,230,109,0.35);
+    }
+    .creator-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 21px;
+      background: rgba(255,255,255,0.12);
+    }
+    .creator-text { max-width: 600px; }
+    footer { background-color: rgba(9,13,52,0.95); color: #ffe66d; text-align: center; padding: 42px 20px; margin-top: 80px; position: relative; z-index: 1; font-size: 0.94em; border-top: 2px solid rgba(255,230,109,0.22); }
+    footer a { color: #4ecdc4; text-decoration: none; }
+    footer a:hover { color: #ff6bcb; text-decoration: underline; }
+    @media (max-width: 760px) {
+      header { padding: 70px 18px 55px; }
+      header h1 { font-size: 2.8em; }
+      header p { font-size: 1.14em; }
+      nav { flex-direction: column; gap: 12px; border-radius: 0; align-items: center; }
+      .submenu-content { position: static; margin-top: 6px; }
+      .hero-box { grid-template-columns: 1fr; padding: 24px; }
+      h2 { font-size: 2.2em; }
+      .toy-visual { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <header>
+    <h1>Mundo Kids</h1>
+    <p>Atención para pedidos, dudas y cotizaciones</p>
+  </header>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <div class="submenu"><a href="productos.html" class="menu-item">Juguetes ▼</a><div class="submenu-content">
+      <a href="productos.html">Catálogo</a><a href="colecciones.html">Colecciones</a>
+    </div></div>
+    <a href="galeria.html">Galería</a>
+    <a href="contacto.html" class="active">Contacto</a>
+    <a href="creador.html">Creador</a>
+  </nav>
+  <main>
+    <h2>Contacto</h2>
+    <form id="contactForm" action="https://formspree.io/f/xldnjjlo" method="POST">
+      <label for="name">Nombre:</label>
+      <input type="text" id="name" name="name" placeholder="Tu nombre completo" required />
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+      <label for="toy">Tipo de juguete que buscas:</label>
+      <select id="toy" name="toy" required>
+        <option value="">Selecciona una opción</option>
+        <option>Juguete educativo</option>
+        <option>Peluche</option>
+        <option>Juego de mesa</option>
+        <option>Figura o colección</option>
+        <option>Regalo especial</option>
+      </select>
+      <label for="message">Mensaje:</label>
+      <textarea id="message" name="message" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+  <footer>
+    <p>Contacto: <a href="mailto:mundokids@gmail.com">mundokids@gmail.com</a> | Tel: +52 55 1234 5678</p>
+    <p>&copy; 2026 Mundo Kids. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+    class Shape {
+      constructor(){ this.reset(); }
+      reset(){
+        this.x = Math.random() * width;
+        this.y = height + Math.random() * 180;
+        this.size = 10 + Math.random() * 22;
+        this.speed = 0.35 + Math.random() * 0.9;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.03;
+        this.type = Math.floor(Math.random()*3);
+        this.colors = ['rgba(255,230,109,0.45)','rgba(255,107,203,0.42)','rgba(78,205,196,0.42)','rgba(255,255,255,0.28)'];
+        this.color = this.colors[Math.floor(Math.random()*this.colors.length)];
+      }
+      update(){
+        this.y -= this.speed;
+        this.x += Math.sin(this.angle) * 0.45;
+        this.angle += this.spin;
+        if(this.y + this.size < 0 || this.x < -40 || this.x > width + 40) this.reset();
+      }
+      draw(){
+        ctx.save(); ctx.translate(this.x,this.y); ctx.rotate(this.angle); ctx.fillStyle=this.color;
+        if(this.type===0){ ctx.beginPath(); ctx.arc(0,0,this.size,0,Math.PI*2); ctx.fill(); }
+        if(this.type===1){ ctx.fillRect(-this.size/1.5,-this.size/1.5,this.size*1.3,this.size*1.3); }
+        if(this.type===2){
+          ctx.beginPath();
+          for(let i=0;i<5;i++){
+            const a=i*2*Math.PI/5-Math.PI/2;
+            const r=this.size;
+            const x=Math.cos(a)*r, y=Math.sin(a)*r;
+            i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+            const a2=a+Math.PI/5;
+            ctx.lineTo(Math.cos(a2)*r*0.45, Math.sin(a2)*r*0.45);
+          }
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+    let shapes=[];
+    function init(){ shapes=[]; for(let i=0;i<75;i++) shapes.push(new Shape()); }
+    function animate(){
+      ctx.clearRect(0,0,width,height);
+      const grad = ctx.createLinearGradient(0,0,width,height);
+      grad.addColorStop(0,'rgba(18,23,82,0.95)');
+      grad.addColorStop(0.5,'rgba(42,24,103,0.92)');
+      grad.addColorStop(1,'rgba(6,9,31,0.96)');
+      ctx.fillStyle=grad; ctx.fillRect(0,0,width,height);
+      shapes.forEach(s=>{s.update();s.draw();});
+      requestAnimationFrame(animate);
+    }
+    window.addEventListener('resize',()=>{resize();init();}); resize(); init(); animate();
+  </script>
+</body>
+</html>
+
